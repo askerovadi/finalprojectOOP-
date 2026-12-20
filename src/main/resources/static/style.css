@@ -1,0 +1,18 @@
+body { font-family: Arial, sans-serif; margin: 0; background: #faf7f8; color: #333; }
+main { max-width: 1000px; margin: 20px auto; padding: 0 16px; }
+.nav { background: #c2185b; padding: 12px 20px; display: flex; gap: 18px; }
+.nav.admin { background: #37474f; }
+.nav a { color: #fff; text-decoration: none; }
+.nav .right { margin-left: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; margin: 12px 0; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+th { background: #f1e4ea; }
+form label { display: block; margin: 10px 0; }
+input, select { padding: 6px; width: 280px; }
+input[type=checkbox] { width: auto; }
+button, .btn { background: #c2185b; color: #fff; border: 0; padding: 7px 14px; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
+button.danger { background: #b71c1c; }
+.actions form { display: inline; }
+.ok { background: #e8f5e9; padding: 10px; border-radius: 4px; }
+.err { background: #ffebee; padding: 10px; border-radius: 4px; }
+.tag { background: #f1e4ea; border-radius: 10px; padding: 2px 8px; margin-left: 4px; font-size: 12px; }

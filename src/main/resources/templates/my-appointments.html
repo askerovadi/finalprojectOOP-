@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>My appointments</title><link rel="stylesheet" th:href="@{/style.css}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main>
+    <h1>My appointments</h1>
+    <p class="ok" th:if="${message}" th:text="${message}"></p>
+    <p class="err" th:if="${error}" th:text="${error}"></p>
+
+    <form th:action="@{/my-appointments}" method="get">
+        <label>Your phone <input type="text" name="phone" th:value="${phone}"></label>
+        <button type="submit">Show</button>
+    </form>
+
+    <p th:if="${appointments != null and #lists.isEmpty(appointments)}">No appointments found.</p>
+
+    <table th:if="${appointments != null and !#lists.isEmpty(appointments)}">
+        <tr><th>Date</th><th>Time</th><th>Service</th><th>Specialist</th><th>Price</th><th>Status</th><th></th></tr>
+        <tr th:each="a : ${appointments}">
+            <td th:text="${a.date}"></td>
+            <td th:text="${a.startTime} + ' - ' + ${a.endTime}"></td>
+            <td th:text="${a.service.name}"></td>
+            <td th:text="${a.specialist.fullName}"></td>
+            <td th:text="${a.service.price}"></td>
+            <td th:text="${a.status}"></td>
+            <td>
+                <form th:if="${a.status.name() == 'BOOKED'}"
+                      th:action="@{/my-appointments/{id}/cancel(id=${a.id})}" method="post">
+                    <input type="hidden" name="phone" th:value="${phone}">
+                    <button type="submit" class="danger">Cancel</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+</main>
+</body>
+</html>

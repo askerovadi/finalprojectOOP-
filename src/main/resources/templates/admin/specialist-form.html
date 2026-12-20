@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Specialist</title><link rel="stylesheet" th:href="@{/style.css}"></head>
+<body>
+<div th:replace="~{fragments :: adminNav}"></div>
+<main>
+    <h1>Specialist</h1>
+    <form th:action="@{/admin/specialists/save}" th:object="${specialist}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <label>Full name <input type="text" th:field="*{fullName}" required></label>
+        <label>Specialization <input type="text" th:field="*{specialization}" required></label>
+        <p>Services provided:</p>
+        <div th:each="sv : ${allServices}">
+            <label>
+                <input type="checkbox" name="serviceIds" th:value="${sv.id}"
+                       th:checked="${specialist.services.contains(sv)}">
+                <span th:text="${sv.name}"></span>
+            </label>
+        </div>
+        <button type="submit">Save</button>
+        <a th:href="@{/admin/specialists}">Cancel</a>
+    </form>
+</main>
+</body>
+</html>

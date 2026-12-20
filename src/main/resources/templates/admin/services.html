@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Services</title><link rel="stylesheet" th:href="@{/style.css}"></head>
+<body>
+<div th:replace="~{fragments :: adminNav}"></div>
+<main>
+    <h1>Services</h1>
+    <a class="btn" th:href="@{/admin/services/new}">+ Add service</a>
+    <table>
+        <tr><th>ID</th><th>Name</th><th>Duration</th><th>Price</th><th>Actions</th></tr>
+        <tr th:each="sv : ${services}">
+            <td th:text="${sv.id}"></td>
+            <td th:text="${sv.name}"></td>
+            <td th:text="${sv.durationMinutes} + ' min'"></td>
+            <td th:text="${sv.price}"></td>
+            <td class="actions">
+                <a th:href="@{/admin/services/{id}/edit(id=${sv.id})}">Edit</a>
+                <form th:action="@{/admin/services/{id}/delete(id=${sv.id})}" method="post">
+                    <button type="submit" class="danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+</main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Beauty Studio</title><link rel="stylesheet" th:href="@{/style.css}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main>
+    <h1>Beauty Studio</h1>
+    <p><a class="btn" th:href="@{/book}">Book an appointment</a></p>
+
+    <h2>Services</h2>
+    <table>
+        <tr><th>Service</th><th>Duration</th><th>Price</th></tr>
+        <tr th:each="sv : ${services}">
+            <td th:text="${sv.name}"></td>
+            <td th:text="${sv.durationMinutes} + ' min'"></td>
+            <td th:text="${sv.price}"></td>
+        </tr>
+    </table>
+
+    <h2>Our specialists</h2>
+    <ul>
+        <li th:each="sp : ${specialists}">
+            <b th:text="${sp.fullName}"></b> - <span th:text="${sp.specialization}"></span>
+            <span class="tag" th:each="sv : ${sp.services}" th:text="${sv.name}"></span>
+        </li>
+    </ul>
+</main>
+</body>
+</html>

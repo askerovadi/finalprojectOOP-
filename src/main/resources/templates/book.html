@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Book</title><link rel="stylesheet" th:href="@{/style.css}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main>
+    <h1>Book an appointment</h1>
+    <p class="err" th:if="${error}" th:text="${error}"></p>
+
+    <div th:if="${specialist == null}">
+        <h2>Choose a specialist</h2>
+        <ul>
+            <li th:each="sp : ${specialists}">
+                <span th:text="${sp.fullName} + ' - ' + ${sp.specialization}"></span>
+                <a class="btn" th:href="@{/book(specialistId=${sp.id})}">Choose</a>
+            </li>
+        </ul>
+    </div>
+
+    <form th:if="${specialist != null}" th:action="@{/book}" method="post">
+        <h2 th:text="'Specialist: ' + ${specialist.fullName}"></h2>
+        <input type="hidden" name="specialistId" th:value="${specialist.id}">
+        <label>Service
+            <select name="serviceId" required>
+                <option th:each="sv : ${specialist.services}" th:value="${sv.id}"
+                        th:text="${sv.name} + ' (' + ${sv.durationMinutes} + ' min, ' + ${sv.price} + ')'"></option>
+            </select>
+        </label>
+        <label>Date <input type="date" name="date" required></label>
+        <label>Time <input type="time" name="time" required></label>
+        <label>Your name <input type="text" name="clientName" required></label>
+        <label>Phone <input type="text" name="phone" required></label>
+        <button type="submit">Book</button>
+        <a th:href="@{/book}">Change specialist</a>
+    </form>
+</main>
+</body>
+</html>
