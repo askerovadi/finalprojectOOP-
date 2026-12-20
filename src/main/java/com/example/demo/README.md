@@ -7,7 +7,7 @@ Spring Boot web application for booking appointments at a beauty studio.
 - **Specialist** - a master who provides services
 - **BeautyService** - a service (name, duration, price)
 - **Appointment** - a booking of a service with a specialist at a given date and time
-- Relations: Client 1:N Appointment, Specialist 1:N Appointment, Service 1:N Appointment, Specialist N:M Service
+- Relations: Client 1:N Appointment, Specialist 1:N Appointment, BeautyService 1:N Appointment, Specialist N:M BeautyService
 
 ## Features
 - Customer: browse services and specialists, book an appointment, view and cancel own appointments (by phone)
@@ -18,13 +18,13 @@ Spring Boot web application for booking appointments at a beauty studio.
 Java 21, Spring Boot, Spring JDBC (JdbcTemplate), H2 (in-memory), Thymeleaf, Maven
 
 ## Architecture
-`controller` -> `service` -> `repository` -> database. Constructor injection everywhere; custom exceptions in `exception` package.
+`controller` -> `service` -> `repository` -> database. Constructor injection everywhere; custom exceptions in the `exception` package.
 
-## Run
+## Build and run
 ```
 mvn spring-boot:run
 ```
-Then open http://localhost:8081/ (H2 console: http://localhost:8081/h2-console)
+Open http://localhost:8081/ (H2 console: http://localhost:8081/h2-console, JDBC URL `jdbc:h2:mem:appointmentDB`, user `test`, empty password).
 
 ## Endpoints
 ### Customer
